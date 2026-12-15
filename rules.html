@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PG Rules | Metro Luxe PG for Gents</title>
+    <meta name="description" content="House rules and guidelines at Metro Luxe PG for Gents, Kazhakkoottam.">
+    <meta name="keywords" content="Men's PG Kazhakkoottam, Gents PG near Technopark, Boys hostel Technopark">
+    <link rel="canonical" href="https://www.yourdomain.com/rules.html">
+    <meta property="og:title" content="PG Rules | Metro Luxe PG for Gents">
+    <meta property="og:description" content="House rules and guidelines at Metro Luxe PG for Gents, Kazhakkoottam.">
+    <meta property="og:image" content="https://www.yourdomain.com/assets/logo.png">
+    <link rel="icon" href="assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Metro Luxe PG - styles */
+        :root {
+            --r: #D32F2F;
+            --r2: #B71C1C;
+            --a: #FACC15;
+            --a2: #EAB308;
+            --bg: #FAFAFA;
+            --t: #1F2937
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font: 16px/1.65 Inter, sans-serif;
+            color: var(--t);
+            background: #fff
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Poppins, sans-serif;
+            line-height: 1.2
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        .w {
+            max-width: 1160px;
+            margin: auto;
+            padding: 0 20px
+        }
+
+        section {
+            padding: 72px 0
+        }
+
+        .alt {
+            background: var(--bg)
+        }
+
+        .h2 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            text-align: center;
+            margin-bottom: 10px
+        }
+
+        .sub {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 40px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 99px;
+            border: 0;
+            background: linear-gradient(135deg, var(--r), var(--r2));
+            color: #fff;
+            font: 600 15px Poppins, sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            transition: .3s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(211, 47, 47, .35)
+        }
+
+        .btn.o {
+            background: var(--a);
+            color: #1F2937
+        }
+
+        .btn.g {
+            background: #25D366
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .08)
+        }
+
+        header .w {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font: 700 15px Poppins, sans-serif;
+            color: var(--r);
+            text-decoration: none
+        }
+
+        .logo img {
+            height: 50px
+        }
+
+        nav {
+            display: flex;
+            gap: 26px;
+            align-items: center
+        }
+
+        nav a:not(.btn) {
+            color: var(--t);
+            text-decoration: none;
+            font-weight: 500
+        }
+
+        nav a.on,
+        nav a:not(.btn):hover {
+            color: var(--r)
+        }
+
+        #bg {
+            display: none;
+            background: 0;
+            border: 0;
+            font-size: 28px;
+            cursor: pointer
+        }
+
+        @media(max-width:820px) {
+            #bg {
+                display: block
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: #fff;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, .1)
+            }
+
+            nav.open {
+                display: flex
+            }
+        }
+
+        .sl {
+            position: relative;
+            height: 80vh;
+            min-height: 480px;
+            overflow: hidden;
+            color: #fff
+        }
+
+        .s {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0
+        }
+
+        .s.pv {
+            z-index: 1
+        }
+
+        .s.on {
+            z-index: 2
+        }
+
+        .s.fd {
+            animation: fi 1s
+        }
+
+        @keyframes fi {
+            from {
+                opacity: 0
+            }
+        }
+
+        .s::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(20, 0, 0, .8), rgba(0, 0, 0, .15))
+        }
+
+        .s .w {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 18px
+        }
+
+        .s h1 {
+            font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+            max-width: 720px
+        }
+
+        .s p {
+            max-width: 540px;
+            font-size: 1.1rem
+        }
+
+        .s .c {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .ar {
+            position: absolute;
+            top: 50%;
+            z-index: 2;
+            background: rgba(255, 255, 255, .2);
+            border: 0;
+            color: #fff;
+            font-size: 24px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            cursor: pointer
+        }
+
+        .ar:hover {
+            background: var(--a)
+        }
+
+        .ar.p {
+            left: 16px
+        }
+
+        .ar.n {
+            right: 16px
+        }
+
+        .g3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .07);
+            padding: 26px;
+            transition: .3s
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .12)
+        }
+
+        .card.i {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .card.i>div {
+            padding: 22px
+        }
+
+        .card.i img {
+            height: 210px;
+            width: 100%;
+            object-fit: cover
+        }
+
+        .card li {
+            margin-left: 18px;
+            color: #4b5563
+        }
+
+        .card .btn {
+            margin-top: 14px
+        }
+
+        .fc {
+            text-align: center
+        }
+
+        .fc svg {
+            width: 84px;
+            height: 84px;
+            margin-bottom: 8px
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        @media(max-width:820px) {
+            .split {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .split img {
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15)
+        }
+
+        .split p {
+            margin-top: 14px;
+            color: #4b5563
+        }
+
+        .dist {
+            text-align: center;
+            border-top: 4px solid var(--a)
+        }
+
+        .dist b {
+            display: block;
+            font: 700 2rem Poppins, sans-serif;
+            color: var(--r)
+        }
+
+        .ban {
+            background: linear-gradient(135deg, var(--r2), var(--r) 65%, var(--a2));
+            color: #fff;
+            text-align: center
+        }
+
+        .ban .btn {
+            background: #fff;
+            color: var(--r);
+            margin-top: 18px;
+            animation: pu 2s infinite
+        }
+
+        @keyframes pu {
+            50% {
+                transform: scale(1.06)
+            }
+        }
+
+        .rv {
+            transform: translateY(24px);
+            transition: transform .7s
+        }
+
+        .rv.in {
+            transform: none
+        }
+
+        .ph {
+            background: linear-gradient(135deg, var(--r2), var(--r));
+            color: #fff;
+            text-align: center;
+            padding: 60px 20px
+        }
+
+        .ph h1 {
+            font-size: 2.3rem
+        }
+
+        .rl {
+            display: grid;
+            gap: 16px;
+            max-width: 820px;
+            margin: auto;
+            counter-reset: n
+        }
+
+        .rl .card {
+            display: flex;
+            gap: 18px;
+            padding: 20px;
+            counter-increment: n
+        }
+
+        .rl .card::before {
+            content: counter(n);
+            flex: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--a);
+            color: #1F2937;
+            font: 700 18px Poppins, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px
+        }
+
+        .tabs button {
+            padding: 8px 20px;
+            border-radius: 99px;
+            border: 1px solid var(--r);
+            background: #fff;
+            color: var(--r);
+            cursor: pointer;
+            font: 600 14px Poppins, sans-serif
+        }
+
+        .tabs .on {
+            background: var(--r);
+            color: #fff
+        }
+
+        .gal {
+            columns: 3 260px;
+            gap: 16px
+        }
+
+        .gi {
+            break-inside: avoid;
+            margin-bottom: 16px;
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: zoom-in
+        }
+
+        .gi img {
+            width: 100%;
+            transition: .4s
+        }
+
+        .gi:hover img {
+            transform: scale(1.06)
+        }
+
+        .gi span {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 10px 14px;
+            color: #fff;
+            font-weight: 600;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .75))
+        }
+
+        .lb img {
+            max-height: 85vh;
+            border-radius: 12px
+        }
+
+        .ct {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px
+        }
+
+        @media(max-width:820px) {
+            .ct {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .ci {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px
+        }
+
+        .ci i {
+            font-style: normal;
+            flex: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #FEF9C3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--r)
+        }
+
+        .ct .bld {
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+            margin-top: 20px
+        }
+
+        .mp {
+            width: 100%;
+            height: 380px;
+            border: 0;
+            border-radius: 16px
+        }
+
+        footer {
+            background: var(--t);
+            color: #d1d5db;
+            padding: 50px 0 20px;
+            text-align: center
+        }
+
+        footer h3 {
+            color: #fff
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0 30px
+        }
+
+        .pills span {
+            border-radius: 9999px;
+            padding: 8px 16px;
+            border: 1px solid #4b5563;
+            font-size: 14px;
+            transition: .3s;
+            cursor: default
+        }
+
+        .pills span:hover {
+            background: var(--a);
+            color: #1F2937;
+            border-color: var(--a);
+            color: #111;
+            transform: translateY(-2px)
+        }
+
+        .cp {
+            font-size: 14px;
+            border-top: 1px solid #374151;
+            padding-top: 18px
+        }
+
+        .mo {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            z-index: 100;
+            padding: 16px
+        }
+
+        .mo.on {
+            visibility: visible;
+            animation: fi .3s
+        }
+
+        .mb {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px;
+            width: 100%;
+            max-width: 440px;
+            position: relative
+        }
+
+        .mo.on .mb {
+            animation: sc .3s
+        }
+
+        @keyframes sc {
+            from {
+                transform: scale(.85)
+            }
+        }
+
+        .x {
+            position: absolute;
+            right: 16px;
+            top: 8px;
+            background: 0;
+            border: 0;
+            font-size: 28px;
+            cursor: pointer;
+            color: #fff
+        }
+
+        .mb .x {
+            color: var(--t)
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 11px;
+            margin: 5px 0 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font: inherit
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            outline: 2px solid var(--a);
+            border-color: var(--a)
+        }
+
+        .ok {
+            display: none;
+            text-align: center;
+            color: #15803d;
+            font-weight: 600;
+            margin-top: 10px
+        }
+
+        .wa {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25D366;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: wp 2s infinite
+        }
+
+        @keyframes wp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, .6)
+            }
+
+            100% {
+                box-shadow: 0 0 0 20px transparent
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* Split hero (Rules, Gallery, Contact) */
+        .hero {
+            background: linear-gradient(135deg, #FEE2E2, #FEF9C3);
+            padding: 64px 0;
+            overflow: hidden
+        }
+
+        .hero .w {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        @media(max-width:820px) {
+            .hero .w {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .bc {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 14px
+        }
+
+        .bc a {
+            color: var(--r);
+            text-decoration: none
+        }
+
+        .bd {
+            display: inline-block;
+            background: var(--a);
+            color: #1F2937;
+            font: 600 13px Poppins, sans-serif;
+            padding: 5px 14px;
+            border-radius: 99px;
+            margin-bottom: 14px
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 14px
+        }
+
+        .hero p {
+            color: #4b5563;
+            max-width: 480px
+        }
+
+        .hero .c {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px
+        }
+
+        .btn.y {
+            background: #FEF9C3;
+            color: #1F2937;
+            border: 2px solid var(--a)
+        }
+
+        .btn.y:hover {
+            background: var(--a);
+            box-shadow: 0 8px 20px rgba(234, 179, 8, .4)
+        }
+
+        .il {
+            position: relative;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(183, 28, 28, .18);
+            padding: 26px;
+            max-width: 380px;
+            width: 100%;
+            margin: auto
+        }
+
+        .fl {
+            position: absolute;
+            background: #fff;
+            border-radius: 99px;
+            padding: 7px 14px;
+            font: 600 13px Poppins, sans-serif;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .15);
+            border: 2px solid var(--a);
+            animation: fy 4s ease-in-out infinite;
+            white-space: nowrap
+        }
+
+        @keyframes fy {
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .fl.a {
+            top: -14px;
+            right: -6px
+        }
+
+        .fl.b {
+            bottom: -14px;
+            left: -6px;
+            animation-delay: -2s
+        }
+
+        .ck {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0
+        }
+
+        .ck i {
+            flex: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--r);
+            color: #fff;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: normal
+        }
+
+        .ck b {
+            height: 10px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            flex: 1
+        }
+
+        .tl {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .tl div {
+            height: 100px;
+            border-radius: 12px
+        }
+
+        .g3.w3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        @media(max-width:900px) {
+            .g3.w3 {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:560px) {
+            .g3.w3 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .ic {
+            fill: none;
+            stroke: #D32F2F;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .ic .y {
+            stroke: #EAB308
+        }
+
+        .ib {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #FEF2F2;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .ib.y {
+            background: #FEFCE8
+        }
+
+        .ck .ic,
+        .ck .ic .y {
+            stroke: #fff;
+            stroke-width: 3
+        }
+
+        .ar .ic,
+        .ar .ic .y {
+            stroke: #fff;
+            stroke-width: 3
+        }
+
+        #bg .ic {
+            stroke: #1F2937
+        }
+
+        .ci i svg {
+            display: block
+        }
+
+        /* ===== Option B layout ===== */
+        .h2,
+        .sub {
+            text-align: left
+        }
+
+        .sub {
+            margin-bottom: 32px
+        }
+
+        .card {
+            border-radius: 24px
+        }
+
+        .hb {
+            background: linear-gradient(135deg, #FEE2E2, #FEF9C3)
+        }
+
+        .hb>.w {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            align-items: center
+        }
+
+        .hb .sl {
+            height: 560px;
+            min-height: 0;
+            border-radius: 28px;
+            box-shadow: 0 24px 60px rgba(183, 28, 28, .25)
+        }
+
+        .hb .s h1 {
+            font-size: clamp(1.6rem, 3vw, 2.6rem)
+        }
+
+        .hb .s .w {
+            padding: 0 36px
+        }
+
+        .pn {
+            background: #fff;
+            border-radius: 24px;
+            padding: 26px;
+            margin-left: -70px;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
+            border-top: 6px solid var(--a)
+        }
+
+        .pn .rw {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .pn small {
+            color: #6b7280
+        }
+
+        .pn .rw a {
+            color: var(--r);
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px
+        }
+
+        .chips span {
+            background: #FEF9C3;
+            border: 1px solid var(--a);
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        @media(max-width:900px) {
+            .hb>.w {
+                grid-template-columns: 1fr
+            }
+
+            .pn {
+                margin: -40px 16px 0
+            }
+
+            .hb .sl {
+                height: 480px
+            }
+        }
+
+        .rt {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 28px
+        }
+
+        .rtabs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .rtabs button {
+            text-align: left;
+            padding: 16px 20px;
+            border-radius: 16px;
+            border: 2px solid #e5e7eb;
+            background: #fff;
+            font: 600 16px Poppins, sans-serif;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .rtabs button:hover {
+            border-color: var(--a)
+        }
+
+        .rtabs .on {
+            background: var(--r);
+            border-color: var(--r);
+            color: #fff
+        }
+
+        .rp {
+            display: none;
+            grid-template-columns: 1.2fr 1fr;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, .12)
+        }
+
+        .rp.on {
+            display: grid
+        }
+
+        .rp img {
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+            width: 100%
+        }
+
+        .rp>div {
+            padding: 30px
+        }
+
+        .rp li {
+            margin-left: 18px;
+            color: #4b5563
+        }
+
+        .rp .btn {
+            margin-top: 16px
+        }
+
+        @media(max-width:820px) {
+
+            .rt,
+            .rp.on {
+                grid-template-columns: 1fr
+            }
+
+            .rtabs {
+                flex-direction: row;
+                flex-wrap: wrap
+            }
+        }
+
+        .g4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px
+        }
+
+        .ft {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 16px;
+            border-left: 5px solid var(--a);
+            transition: .3s
+        }
+
+        .ft:hover {
+            transform: translateX(6px)
+        }
+
+        .ft svg {
+            width: 56px;
+            height: 56px;
+            flex: none
+        }
+
+        .ft h3 {
+            font-size: .98rem
+        }
+
+        .wy {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            border-left: 5px solid var(--r);
+            padding: 18px
+        }
+
+        .dk {
+            background: var(--t);
+            color: #fff
+        }
+
+        .dk .sub {
+            color: #9ca3af
+        }
+
+        .db {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px
+        }
+
+        .db div {
+            flex: 1 1 230px;
+            border: 2px solid #374151;
+            border-radius: 99px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: .3s
+        }
+
+        .db div:hover {
+            border-color: var(--a)
+        }
+
+        .db b {
+            background: var(--a);
+            color: #1F2937;
+            border-radius: 99px;
+            padding: 4px 14px;
+            font: 700 1.1rem Poppins, sans-serif;
+            white-space: nowrap
+        }
+
+        .yb {
+            background: var(--a);
+            color: #1F2937
+        }
+
+        .yb .w {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .yb .btn {
+            animation: pu 2s infinite
+        }
+
+        .rl {
+            max-width: none;
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        @media(max-width:820px) {
+            .rl {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+    <script
+        type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Metro Luxe PG for Gents","description":"Premium men's PG near Technopark, Kazhakkoottam, Thiruvananthapuram","telephone":"+91 XXXXX XXXXX","email":"info@yourdomain.com","url":"https://www.yourdomain.com","image":"https://www.yourdomain.com/assets/logo.png","address":{"@type":"PostalAddress","streetAddress":"Valliya Veedu, Niranjanam, Attinkuzhi Rd, Pallinada","addressLocality":"Kazhakkoottam, Thiruvananthapuram","addressRegion":"Kerala","postalCode":"695582","addressCountry":"IN"}}</script>
+</head>
+
+<body>
+    <header>
+        <div class="w"><a class="logo" href="index.html"><img src="assets/logo.png" alt="Metro Luxe PG logo"><span>Metro
+                    Luxe PG<br>for Gents</span></a>
+            <button id="bg" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" width="28" height="28"
+                    aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg></button>
+            <nav aria-label="Main"><a href="index.html">Home</a><a href="rules.html" class="on">Rules</a><a
+                    href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a><a href="#" class="btn"
+                    data-enq>Enquire Now</a></nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" style="padding:64px 0">
+            <div class="w">
+                <div class="rv">
+                    <p class="bc"><a href="index.html">Home</a> / Rules</p><span class="bd">House Guidelines</span>
+                    <h1>Clear rules for a peaceful,<br>safe stay</h1>
+                    <p>Simple guidelines that keep every resident comfortable and our community in harmony.</p>
+                    <div class="c"><a href="#" class="btn" data-enq>Enquire Now</a><a href="index.html#rooms"
+                            class="btn y">View Rooms</a></div>
+                </div>
+                <div class="il rv">
+                    <h3 style="font-size:1rem">House Rules</h3>
+                    <div class="ck"><i><svg class="ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                                <path d="M5 12l5 5 9-10" />
+                            </svg></i><b></b></div>
+                    <div class="ck"><i><svg class="ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                                <path d="M5 12l5 5 9-10" />
+                            </svg></i><b></b></div>
+                    <div class="ck"><i><svg class="ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                                <path d="M5 12l5 5 9-10" />
+                            </svg></i><b></b></div>
+                    <div class="ck"><i><svg class="ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                                <path d="M5 12l5 5 9-10" />
+                            </svg></i><b></b></div>
+                    <div class="ck"><i><svg class="ic" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                                <path d="M5 12l5 5 9-10" />
+                            </svg></i><b></b></div><span class="bd" style="margin:8px 0 0">Safe &amp; peaceful
+                        stay</span><span class="fl a">24/7 CCTV &amp; Peace</span><span class="fl b">Twice-Weekly
+                        Cleaning</span>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="w">
+                <div class="rl">
+                    <article class="card rv">
+                        <div>
+                            <h3>Registration &amp; ID Proof</h3>
+                            <p>Immediately after joining the PG, occupants must provide complete details of their
+                                profession, along with valid address proof and identity proof.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Monthly Rent Payment</h3>
+                            <p>Monthly rent must be paid before the 1st of every month. Failure to pay on time gives
+                                management the right to impose a late fine on the defaulter.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Proper Payment Receipts</h3>
+                            <p>All occupants must collect a proper receipt for their security deposit, monthly rent, and
+                                any fine paid. No claims will be entertained without official receipts.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Security Deposit</h3>
+                            <p>The security deposit amount will not be adjusted toward monthly rent at any point of
+                                time.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>1-Month Vacating Notice &amp; Sudden Exit Deduction</h3>
+                            <p>At least 1 month's prior written request/intimation to the person in charge is mandatory
+                                before vacating the PG; otherwise, the advance/deposit will not be refunded. If a
+                                resident vacates suddenly without notice, 15 days' rent will be deducted from the
+                                advance amount.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Maintenance Charges</h3>
+                            <p>A maintenance charge of &#8377;500 applies. If a resident vacates before completing 11
+                                months, a &#8377;500 maintenance charge will be deducted.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Visitors &amp; Ladies Policy</h3>
+                            <p>Outsiders are not allowed without prior permission from the person in charge of the PG.
+                                Outside male friends and ladies are strictly prohibited inside the PG premises.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Quiet Hours &amp; Entertainment Devices</h3>
+                            <p>Occupants must not disturb others by using TVs or any other entertainment devices at late
+                                nights.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Walls &amp; Property Care</h3>
+                            <p>No posters or stickers should be stuck on the walls; a penalty of &#8377;500 per
+                                sticker/poster applies. If any material belonging to the management is damaged, the
+                                repair cost will be deducted from the advance amount.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Personal Valuables</h3>
+                            <p>Management is not responsible for the loss or theft of any valuables belonging to
+                                occupants. Residents are advised to keep valuables safely in the locker provided.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Approved Electrical Appliances &amp; Utilities</h3>
+                            <p>Iron boxes are allowed in rooms, whereas induction cooktops are not allowed in the PG.
+                                Water and electricity should not be wasted.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Footwear &amp; Drying Ropes</h3>
+                            <p>Footwear is allowed inside the room, and keeping footwear outside is not allowed. Tying
+                                clotheslines/ropes inside rooms is not allowed.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Alcohol, Smoking &amp; Prohibited Substances</h3>
+                            <p>Smoking, pan parag, liquor, Cool Lip  and prohibited substances are strictly not permitted in the
+                                PG accommodation.</p>
+                        </div>
+                    </article>
+                    <article class="card rv">
+                        <div>
+                            <h3>Discipline &amp; Right of Admission</h3>
+                            <p>Management reserves the right of admission. Anyone failing to follow the rules and
+                                regulations or causing problems for other residents will be required to vacate the
+                                accommodation.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="w">
+            <section style="padding:0">
+                <h3>Popular Searches &amp; Areas We Serve</h3>
+                <div class="pills"><span>Men's PG in Kazhakkoottam</span><span>Gents PG near
+                        Technopark</span><span>Men's Hostel in Kazhakootam</span><span>PG Accommodation near Technopark
+                        Trivandrum</span><span>Working Men's PG in Trivandrum</span><span>Affordable Gents PG in
+                        Kazhakkoottam</span><span>Boys Hostel near Technopark</span><span>PG for IT Employees in
+                        Technopark</span><span>Monthly Rental Rooms for Men in Trivandrum</span><span>Premium Men's PG
+                        in Kazhakkoottam</span></div>
+            </section>
+            <p class="cp">&copy; 2026 Metro Luxe PG for Gents, Kazhakkoottam, Thiruvananthapuram. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <div class="mo" id="enq" role="dialog" aria-modal="true">
+        <div class="mb"><button class="x" aria-label="Close">&times;</button>
+            <h3>Enquire about a room</h3><br>
+            <form><input required placeholder="Your name"><input required type="tel" placeholder="Phone number"><select
+                    required>
+                    <option value="">Preferred room type</option>
+                    <option>Single</option>
+                    <option>2 Sharing</option>
+                    <option>3 Sharing</option>
+                </select>
+                <input type="date" aria-label="Move-in date"><button class="btn" style="width:100%">Send
+                    enquiry</button>
+                <p class="ok">Thank you! We will call you back shortly.</p>
+            </form>
+        </div>
+    </div>
+    <a class="wa"
+        href="https://wa.me/91XXXXXXXXXX?text=Hi%20Metro%20Luxe%20PG%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability..."
+        target="_blank" rel="noopener" aria-label="WhatsApp enquiry"><svg width="30" height="30" viewBox="0 0 24 24"
+            fill="#fff">
+            <path
+                d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.500-4-.1-.2-1.100-1.400-1.100-2.700s.7-1.900.9-2.200c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.2.1.4 0 .5l-.4.600c-.1.2-.3.300-.1.600.2.300.8 1.200 1.700 2 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.4-.2.6-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300z" />
+        </svg></a>
+    <script>
+        /* Metro Luxe PG - interactions */
+        const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+        $('#bg').onclick = () => $('nav').classList.toggle('open');
+        const mo = $('#enq');
+        $$('[data-enq]').forEach(b => b.onclick = e => { e.preventDefault(); $('nav').classList.remove('open'); mo.classList.add('on') });
+        const close = () => mo.classList.remove('on');
+        $('.x', mo).onclick = close; mo.onclick = e => { if (e.target === mo) close() };
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); $('.lb')?.classList.remove('on') } });
+        $$('form').forEach(f => f.onsubmit = e => { e.preventDefault(); $('.ok', f).style.display = 'block'; f.reset() });
+        const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { threshold: .12 });
+        $$('.rv').forEach(e => io.observe(e));
+        const sl = $$('.s'); if (sl.length) {
+            let i = 0, t; const go = n => { const o = sl[i]; sl.forEach(x => x.classList.remove('on', 'fd', 'pv')); o.classList.add('pv'); i = (n + sl.length) % sl.length; void sl[i].offsetWidth; sl[i].classList.add('on', 'fd') };
+            const run = () => { clearInterval(t); t = setInterval(() => go(i + 1), 5000) }; $('.ar.n').onclick = () => { go(i + 1); run() }; $('.ar.p').onclick = () => { go(i - 1); run() }; run()
+        }
+        $$('.tabs button').forEach(b => b.onclick = () => {
+            $$('.tabs button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+            $$('.gi').forEach(g => g.style.display = (b.dataset.f === 'all' || g.dataset.c === b.dataset.f) ? '' : 'none')
+        });
+        const lb = $('.lb'); $$('.gi').forEach(g => g.onclick = () => { $('img', lb).src = $('img', g).src; lb.classList.add('on') });
+        if (lb) lb.onclick = e => { if (e.target !== $('img', lb)) lb.classList.remove('on') };
+        /* Option B: room showcase tabs */
+        $$('[data-rt]').forEach(b => b.onclick = () => { $$('[data-rt]').forEach(x => x.classList.toggle('on', x === b)); $$('.rp').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.rt)) });
+
+    </script>
+</body>
+
+</html>
