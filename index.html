@@ -1758,6 +1758,55 @@
                 scroll-behavior: auto
             }
         }
+
+        /* ===== Mobile hero: compact chips + side-by-side CTAs (<=480px only) ===== */
+        @media(max-width:480px) {
+            .chips2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                margin-top: 16px
+            }
+
+            .chips2 li {
+                min-width: 0;
+                justify-content: center;
+                gap: 6px;
+                padding: 7px 8px;
+                font-size: clamp(11.5px, 3.4vw, 13px);
+                white-space: nowrap
+            }
+
+            .chips2 li:nth-child(3) {
+                grid-column: 1 / -1;
+                justify-self: start;
+                padding: 7px 14px
+            }
+
+            .chips2 .ic {
+                flex: none;
+                width: 15px;
+                height: 15px
+            }
+
+            .hero.hh .c {
+                flex-wrap: nowrap;
+                gap: 10px;
+                margin-top: 18px
+            }
+
+            .hero.hh .c .btn {
+                flex: 1 1 0;
+                min-width: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                white-space: nowrap;
+                padding: 12px 8px;
+                font-size: 14px
+            }
+        }
     </style>
     <script
         type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Metro Luxe PG for Gents","description":"Premium men's PG near Technopark, Kazhakkoottam, Thiruvananthapuram","telephone":"+91 89049 79742","email":"info@yourdomain.com","url":"https://www.yourdomain.com","image":"https://www.yourdomain.com/assets/logo.png","address":{"@type":"PostalAddress","streetAddress":"Valliya Veedu, Niranjanam, Attinkuzhi Rd, Pallinada","addressLocality":"Kazhakkoottam, Thiruvananthapuram","addressRegion":"Kerala","postalCode":"695582","addressCountry":"IN"}}</script>
