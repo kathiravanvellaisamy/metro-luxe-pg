@@ -1167,3 +1167,9 @@ form textarea:focus {
         transition: none
     }
 }
+
+@media(max-width:480px) {
+    .logo img {
+        height: 70px;
+    }
+}

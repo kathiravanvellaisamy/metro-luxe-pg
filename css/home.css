@@ -2031,3 +2031,9 @@ header nav a.header-phone .ic,
         transition: none
     }
 }
+
+@media(max-width:480px) {
+    .logo img {
+        height: 70px;
+    }
+}
