@@ -107,79 +107,75 @@
             background: #25D366
         }
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: #fff;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, .08)
-        }
+        /* ===== Header / navigation (same as index page) ===== */
+        header { top: 0; z-index: 50; background: #fff; box-shadow: 0 2px 12px rgba(0, 0, 0, .08) }
+        header .w { display: flex; align-items: center; justify-content: space-between; height: 92px }
+        .logo { display: flex; align-items: center; gap: 10px; font: 700 15px Poppins, sans-serif; color: var(--r); text-decoration: none }
+        .logo img { height: 92px }
+        nav { display: flex; gap: 26px; align-items: center }
+        nav a:not(.btn) { color: var(--t); text-decoration: none; font-weight: 500 }
+        nav a.on, nav a:not(.btn):hover { color: var(--r) }
 
-        header .w {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 72px
-        }
+        /* Mobile actions (call icon + hamburger): hidden on desktop */
+        .hd-actions { display: none; align-items: center; gap: 6px }
+        .m-call { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--r); border-radius: 50%; -webkit-tap-highlight-color: transparent }
+        .m-call .ic { stroke: currentColor }
+        #bg { display: none; position: relative; width: 44px; height: 44px; padding: 0; background: 0; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font: 700 15px Poppins, sans-serif;
-            color: var(--r);
-            text-decoration: none
-        }
+        /* Three stripes: middle full width, top/bottom half width */
+        #bg .bar { position: absolute; right: 8px; height: 3px; border-radius: 3px; background: #1F2937; transition: transform .3s ease, width .3s ease, opacity .2s ease }
+        #bg .bar:nth-child(1) { top: 14px; width: 14px }
+        #bg .bar:nth-child(2) { top: 21px; width: 28px }
+        #bg .bar:nth-child(3) { top: 28px; width: 14px }
 
-        .logo img {
-            height: 50px
-        }
-
-        nav {
-            display: flex;
-            gap: 26px;
-            align-items: center
-        }
-
-        nav a:not(.btn) {
-            color: var(--t);
-            text-decoration: none;
-            font-weight: 500
-        }
-
-        nav a.on,
-        nav a:not(.btn):hover {
-            color: var(--r)
-        }
-
-        #bg {
-            display: none;
-            background: 0;
-            border: 0;
-            font-size: 28px;
-            cursor: pointer
-        }
+        /* Open state: clean cross */
+        #bg.open .bar:nth-child(1) { width: 28px; transform: translateY(7px) rotate(45deg) }
+        #bg.open .bar:nth-child(2) { opacity: 0; transform: scaleX(.2) }
+        #bg.open .bar:nth-child(3) { width: 28px; transform: translateY(-7px) rotate(-45deg) }
 
         @media(max-width:820px) {
-            #bg {
-                display: block
-            }
-
+            header { position: relative; z-index: 50 }
+            .hd-actions { display: flex }
+            #bg { display: block }
             nav {
-                display: none;
-                position: absolute;
-                top: 72px;
-                left: 0;
-                right: 0;
-                background: #fff;
-                flex-direction: column;
-                padding: 20px;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, .1)
+                display: flex; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
+                opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-10px);
+                transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s
             }
+            nav.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition: opacity .28s ease, transform .28s ease, visibility 0s }
+        }
 
-            nav.open {
-                display: flex
-            }
+        @media(max-width:820px) and (prefers-reduced-motion:reduce) {
+            nav, nav.open, #bg .bar { transition: none }
+        }
+
+        /* Header phone link */
+        header nav a.header-phone { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; color: var(--r2); font: 600 15px Poppins, sans-serif; text-decoration: none; border: 2px solid var(--r); border-radius: 99px; padding: 8px 18px; transition: .3s }
+        header nav a.header-phone .ic { stroke: currentColor; flex: none }
+        header nav a.header-phone:hover { background: var(--r); color: #fff; box-shadow: 0 8px 20px rgba(211, 47, 47, .3) }
+        @media(max-width:1000px) { nav { gap: 16px } header nav a.header-phone { font-size: 14px; padding: 7px 14px } }
+        @media(max-width:820px) { header nav a.header-phone { display: none } }
+
+        /* Header call buttons: periodic ring wiggle + soft pulse ring */
+        header nav a.header-phone, .m-call { position: relative }
+        header nav a.header-phone::after, .m-call::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 0 rgba(211, 47, 47, .4); animation: callRing 3.6s ease-out 1.5s infinite }
+        header nav a.header-phone .ic, .m-call .ic { transform-origin: 50% 50%; animation: callWiggle 3.6s ease-in-out 1.5s infinite }
+        @keyframes callWiggle {
+            0%, 24%, 100% { transform: rotate(0) }
+            3% { transform: rotate(-16deg) } 6% { transform: rotate(14deg) } 9% { transform: rotate(-12deg) }
+            12% { transform: rotate(10deg) } 15% { transform: rotate(-7deg) } 18% { transform: rotate(5deg) } 21% { transform: rotate(-2deg) }
+        }
+        @keyframes callRing { 0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, .4) } 45%, 100% { box-shadow: 0 0 0 11px rgba(211, 47, 47, 0) } }
+        @media(max-width:820px) {
+            .m-call::after { inset: 0; animation-name: callRingSm }
+            @keyframes callRingSm { 0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, .4) } 45%, 100% { box-shadow: 0 0 0 8px rgba(211, 47, 47, 0) } }
+        }
+        @media(hover:hover) {
+            header nav a.header-phone:hover .ic, .m-call:hover .ic, header nav a.header-phone:hover::after, .m-call:hover::after { animation: none }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            header nav a.header-phone .ic, .m-call .ic, header nav a.header-phone::after, .m-call::after { animation: none }
         }
 
         .sl {
@@ -659,9 +655,9 @@
         .wa {
             position: fixed;
             right: 20px;
-            bottom: 20px;
-            width: 58px;
-            height: 58px;
+            bottom: 74px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
             background: #25D366;
             z-index: 60;
@@ -1187,6 +1183,34 @@
                 grid-template-columns: 1fr
             }
         }
+
+        /* ===== Go to Top button (bottom-right, below WhatsApp) ===== */
+        #goTop { position: fixed; right: 20px; left: auto; bottom: 20px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(135deg, #D32F2F, #B71C1C); box-shadow: 0 8px 20px rgba(183, 28, 28, .35); z-index: 60; display: grid; place-items: center; cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity .3s ease, transform .3s ease, background .25s ease, box-shadow .25s ease, visibility 0s linear .3s; -webkit-tap-highlight-color: transparent }
+        #goTop.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); transition: opacity .3s ease, transform .3s ease, background .25s ease, box-shadow .25s ease, visibility 0s }
+        #goTop .ic, #goTop .ic .y { stroke: #fff; stroke-width: 3; transition: stroke .25s ease }
+        #goTop:hover { background: #FACC15; box-shadow: 0 8px 22px rgba(234, 179, 8, .5) }
+        #goTop:hover .ic { stroke: #1F2937 }
+        #goTop:focus-visible { outline: 3px solid #FACC15; outline-offset: 3px }
+        @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto } #goTop, #goTop.show { transition: none } }
+
+        /* ===== Rules hero: crimson theme + subtle animated line illustration (same as contact page) ===== */
+        .hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #B71C1C, #D32F2F 62%, #C62828); color: #fff }
+        .hero .w { position: relative; z-index: 1 }
+        .hero h1 { color: #fff }
+        .hero p { color: rgba(255, 255, 255, .94) }
+        .hero .bc { color: rgba(255, 255, 255, .88) }
+        .hero .bc a { color: #FACC15; font-weight: 600 }
+        .hero .bc a:hover { color: #fff }
+        /* keep the floating card and its badges crisp on top */
+        .hero .il { color: #1F2937; z-index: 1 }
+        .hero .il .fl { color: #1F2937 }
+        .hero .btn:not(.y) { background: #FACC15; color: #1F2937 }
+        .hero .btn:not(.y):hover { box-shadow: 0 8px 20px rgba(0, 0, 0, .3) }
+        .hero .btn.y { background: transparent; color: #fff; border: 2px solid #fff }
+        .hero .btn.y:hover { background: #fff; color: #B71C1C; box-shadow: none }
+        .hart { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .13; pointer-events: none; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: dr 26s ease-in-out infinite alternate; will-change: transform }
+        @keyframes dr { from { transform: translate3d(0, 0, 0) scale(1.03) } to { transform: translate3d(-1.5%, -2%, 0) scale(1.07) } }
+        @media(prefers-reduced-motion:reduce) { .hart { animation: none; will-change: auto } }
     </style>
     <script
         type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Metro Luxe PG for Gents","description":"Premium men's PG near Technopark, Kazhakkoottam, Thiruvananthapuram","telephone":"+91 XXXXX XXXXX","email":"info@yourdomain.com","url":"https://www.yourdomain.com","image":"https://www.yourdomain.com/assets/logo.png","address":{"@type":"PostalAddress","streetAddress":"Valliya Veedu, Niranjanam, Attinkuzhi Rd, Pallinada","addressLocality":"Kazhakkoottam, Thiruvananthapuram","addressRegion":"Kerala","postalCode":"695582","addressCountry":"IN"}}</script>
@@ -1194,19 +1218,60 @@
 
 <body>
     <header>
-        <div class="w"><a class="logo" href="index.html"><img src="assets/logo.png" alt="Metro Luxe PG logo"><span>Metro
-                    Luxe PG<br>for Gents</span></a>
-            <button id="bg" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" width="28" height="28"
-                    aria-hidden="true">
-                    <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg></button>
-            <nav aria-label="Main"><a href="index.html">Home</a><a href="rules.html" class="on">Rules</a><a
-                    href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a><a href="#" class="btn"
-                    data-enq>Enquire Now</a></nav>
+        <div class="w"><a class="logo" href="index.html"><img src="assets/alt-logo.png" alt="Metro Luxe PG logo"></a>
+            <div class="hd-actions">
+                <a class="m-call" href="tel:+918904979742" aria-label="Call +91 89049 79742"><svg class="ic"
+                        viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                        <path
+                            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                    </svg></a>
+                <button id="bg" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><span
+                        class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+            </div>
+            <nav id="mnav" aria-label="Main"><a href="index.html">Home</a><a href="rules.html" class="on">Rules</a><a
+                    href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a><a href="tel:+918904979742"
+                    class="header-phone" aria-label="Call +91 89049 79742"><svg class="ic" viewBox="0 0 24 24"
+                        width="19" height="19" aria-hidden="true">
+                        <path
+                            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                    </svg>+91 89049 79742</a></nav>
         </div>
     </header>
     <main>
-        <section class="hero" style="padding:64px 0">
+        <section class="hero" style="padding:64px 0"><svg class="hart" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice"
+                aria-hidden="true" focusable="false">
+                <path d="M0 598h1200" />
+                <!-- shield with check (safe stay) -->
+                <path d="M160 70l80 28v60c0 56-34 92-80 114-46-22-80-58-80-114V98z" />
+                <path d="M126 160l24 24 46-52" />
+                <!-- padlock (security) -->
+                <rect x="160" y="440" width="90" height="70" rx="12" />
+                <path d="M178 440v-22a27 27 0 0 1 54 0v22" />
+                <circle cx="205" cy="472" r="7" />
+                <path d="M205 479v14" />
+                <!-- clipboard checklist (house rules) -->
+                <rect x="380" y="330" width="130" height="170" rx="14" />
+                <rect x="425" y="312" width="40" height="28" rx="8" />
+                <path d="M405 378l8 8 14-16M440 379h50M405 423l8 8 14-16M440 424h50M405 468l8 8 14-16M440 469h50" />
+                <!-- key (room access) -->
+                <circle cx="640" cy="110" r="30" />
+                <circle cx="640" cy="110" r="8" />
+                <path d="M670 110h120M750 110v26M776 110v20" />
+                <!-- ID card (registration) -->
+                <rect x="640" y="310" width="130" height="84" rx="10" />
+                <circle cx="676" cy="345" r="12" />
+                <path d="M656 380a20 14 0 0 1 40 0M716 340h40M716 360h40" />
+                <!-- clock (quiet hours) -->
+                <circle cx="900" cy="290" r="50" />
+                <path d="M900 258v32l22 14" />
+                <!-- no smoking -->
+                <circle cx="1080" cy="150" r="46" />
+                <path d="M1047 183L1113 117" />
+                <rect x="1052" y="142" width="44" height="14" rx="3" />
+                <path d="M1104 142c6-8-6-12 0-20" />
+                <!-- building -->
+                <path d="M1010 598V470l70-52 70 52v128M1050 598v-60h60v60" />
+            </svg>
             <div class="w">
                 <div class="rv">
                     <p class="bc"><a href="index.html">Home</a> / Rules</p><span class="bd">House Guidelines</span>
@@ -1377,9 +1442,13 @@
             </form>
         </div>
     </div>
+    <button id="goTop" type="button" aria-label="Go to top"><svg class="ic" viewBox="0 0 24 24" width="20" height="20"
+            aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg></button>
     <a class="wa"
         href="https://wa.me/91XXXXXXXXXX?text=Hi%20Metro%20Luxe%20PG%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability..."
-        target="_blank" rel="noopener" aria-label="WhatsApp enquiry"><svg width="30" height="30" viewBox="0 0 24 24"
+        target="_blank" rel="noopener" aria-label="WhatsApp enquiry"><svg width="22" height="22" viewBox="0 0 24 24"
             fill="#fff">
             <path
                 d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.500-4-.1-.2-1.100-1.400-1.100-2.700s.7-1.900.9-2.200c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.2.1.4 0 .5l-.4.600c-.1.2-.3.300-.1.600.2.300.8 1.200 1.700 2 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.4-.2.6-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300z" />
@@ -1387,9 +1456,18 @@
     <script>
         /* Metro Luxe PG - interactions */
         const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-        $('#bg').onclick = () => $('nav').classList.toggle('open');
+        /* Mobile menu: toggle, close on link tap / outside click / Escape / resize */
+        (function () {
+            const btn = $('#bg'), nav = $('nav'); if (!btn || !nav) return;
+            const setOpen = o => { nav.classList.toggle('open', o); btn.classList.toggle('open', o); btn.setAttribute('aria-expanded', o) };
+            btn.addEventListener('click', e => { e.stopPropagation(); setOpen(!nav.classList.contains('open')) });
+            nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false) });
+            document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false) });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false) });
+            matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) setOpen(false) });
+        })();
         const mo = $('#enq');
-        $$('[data-enq]').forEach(b => b.onclick = e => { e.preventDefault(); $('nav').classList.remove('open'); mo.classList.add('on') });
+        $$('[data-enq]').forEach(b => b.onclick = e => { e.preventDefault(); $('nav').classList.remove('open'); $('#bg').classList.remove('open'); $('#bg').setAttribute('aria-expanded', 'false'); mo.classList.add('on') });
         const close = () => mo.classList.remove('on');
         $('.x', mo).onclick = close; mo.onclick = e => { if (e.target === mo) close() };
         document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); $('.lb')?.classList.remove('on') } });
@@ -1408,6 +1486,18 @@
         if (lb) lb.onclick = e => { if (e.target !== $('img', lb)) lb.classList.remove('on') };
         /* Option B: room showcase tabs */
         $$('[data-rt]').forEach(b => b.onclick = () => { $$('[data-rt]').forEach(x => x.classList.toggle('on', x === b)); $$('.rp').forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.rt)) });
+
+        /* Go to Top button */
+        (function () {
+            const gt = document.getElementById('goTop'); if (!gt) return;
+            const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+            let tick = false;
+            const toggle = () => gt.classList.toggle('show', (window.pageYOffset || document.documentElement.scrollTop) > 260);
+            window.addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; toggle() }) }, { passive: true });
+            window.addEventListener('resize', toggle);
+            gt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }));
+            toggle();
+        })();
 
     </script>
 </body>
