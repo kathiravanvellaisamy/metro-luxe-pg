@@ -1971,6 +1971,86 @@
                 animation: none
             }
         }
+
+        /* ===== WhatsApp button: auto-hide while hero or footer is in view ===== */
+        .wa {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity .3s ease, visibility 0s linear 0s
+        }
+
+        .wa.wa-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .3s ease, visibility 0s linear .3s
+        }
+
+        /* ===== Go to Top button (bottom-left) ===== */
+        #goTop {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 54px;
+            height: 54px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D32F2F, #B71C1C);
+            box-shadow: 0 8px 20px rgba(183, 28, 28, .35);
+            z-index: 60;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(14px);
+            transition: opacity .3s ease, transform .3s ease, background .25s ease, box-shadow .25s ease, visibility 0s linear .3s;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        #goTop.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+            transition: opacity .3s ease, transform .3s ease, background .25s ease, box-shadow .25s ease, visibility 0s
+        }
+
+        #goTop .ic,
+        #goTop .ic .y {
+            stroke: #fff;
+            stroke-width: 3;
+            transition: stroke .25s ease
+        }
+
+        #goTop:hover {
+            background: #FACC15;
+            box-shadow: 0 8px 22px rgba(234, 179, 8, .5)
+        }
+
+        #goTop:hover .ic {
+            stroke: #1F2937
+        }
+
+        #goTop:focus-visible {
+            outline: 3px solid #FACC15;
+            outline-offset: 3px
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+
+            #goTop,
+            #goTop.show,
+            .wa,
+            .wa.wa-hide {
+                transition: none
+            }
+        }
     </style>
     <script
         type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Metro Luxe PG for Gents","description":"Premium men's PG near Technopark, Kazhakkoottam, Thiruvananthapuram","telephone":"+91 89049 79742","email":"info@yourdomain.com","url":"https://www.yourdomain.com","image":"https://www.yourdomain.com/assets/logo.png","address":{"@type":"PostalAddress","streetAddress":"Valliya Veedu, Niranjanam, Attinkuzhi Rd, Pallinada","addressLocality":"Kazhakkoottam, Thiruvananthapuram","addressRegion":"Kerala","postalCode":"695582","addressCountry":"IN"}}</script>
@@ -2465,12 +2545,16 @@
             </form>
         </div>
     </div>
+    <button id="goTop" type="button" aria-label="Go to top"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"
+            aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg></button>
     <a class="wa"
         href="https://wa.me/918904979742?text=Hi%20Metro%20Luxe%20PG%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability..."
         target="_blank" rel="noopener" aria-label="WhatsApp enquiry"><svg width="30" height="30" viewBox="0 0 24 24"
             fill="#fff">
             <path
-                d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.500-4-.1-.2-1.100-1.400-1.100-2.700s.7-1.900.9-2.200c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.2.1.4 0 .5l-.4.600c-.1.2-.3.300-.1.600.2.300.8 1.200 1.700 2 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.4-.2.6-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300z" />
+                d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.200-.7-2.700-1.100-4.400-3.800-4.500-4-.1-.2-1.100-1.400-1.100-2.700s.7-1.900.9-2.200c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.2.1.4 0 .5l-.4.600c-.1.2-.3.3-.1.600.2.300.8 1.200 1.700 2 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.4-.2.6-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300z" />
         </svg></a>
     <script>
         /* Metro Luxe PG - interactions */
@@ -2525,6 +2609,38 @@
             document.querySelector('.tp').onclick = () => go(-1); document.querySelector('.tx').onclick = () => go(1);
             let t; const play = () => { clearInterval(t); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) t = setInterval(() => go(1), 6000) };
             tt.onmouseenter = () => clearInterval(t); tt.onmouseleave = play; tt.addEventListener('touchstart', () => clearInterval(t), { passive: true }); play()
+        })();
+
+        /* WhatsApp button: hide while hero or footer is visible */
+        (function () {
+            const wa = document.querySelector('a.wa'); if (!wa) return;
+            const targets = [document.querySelector('section.hero.hh'), document.querySelector('footer')].filter(Boolean);
+            if (!targets.length) return;
+            const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight) };
+            const check = () => wa.classList.toggle('wa-hide', targets.some(inView));
+            if ('IntersectionObserver' in window) {
+                const wio = new IntersectionObserver(check, { threshold: [0, .01, .1, .5, 1] });
+                targets.forEach(el => wio.observe(el));
+            }
+            /* scroll / resize fallback */
+            let tick = false;
+            const onMove = () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; check() }) };
+            window.addEventListener('scroll', onMove, { passive: true });
+            window.addEventListener('resize', onMove);
+            window.addEventListener('load', check);
+            check();
+        })();
+
+        /* Go to Top button */
+        (function () {
+            const gt = document.getElementById('goTop'); if (!gt) return;
+            const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+            let tick = false;
+            const toggle = () => gt.classList.toggle('show', (window.pageYOffset || document.documentElement.scrollTop) > 260);
+            window.addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; toggle() }) }, { passive: true });
+            window.addEventListener('resize', toggle);
+            gt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }));
+            toggle();
         })();
 
     </script>
