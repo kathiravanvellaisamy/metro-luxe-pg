@@ -1578,3 +1578,71 @@ form textarea:focus {
         will-change: auto
     }
 }
+
+/* ===== Navigation overrides copied from the Index page (home.css) ===== */
+@media(max-width:480px) {
+    .logo img {
+        height: 70px;
+    }
+}
+
+/* ===== Mobile call button: yellow, red on hover/focus ===== */
+.hd-actions .m-call {
+    background: #FACC15;
+    color: #1F2937;
+    transition: background-color .2s, color .2s;
+}
+
+.hd-actions .m-call:hover,
+.hd-actions .m-call:focus-visible {
+    background: #DC2626;
+    color: #fff;
+}
+
+.hd-actions .m-call:focus-visible {
+    outline: 3px solid #1F2937;
+    outline-offset: 2px;
+}
+
+/* Looping wave and ring: moves, then rests, every 2.5s */
+@media (prefers-reduced-motion: no-preference) {
+    .hd-actions .m-call .ic {
+        animation: callWiggleLoop 2.5s ease-in-out infinite;
+    }
+
+    .hd-actions .m-call::after {
+        animation: callRingLoop 2.5s ease-out infinite;
+    }
+
+    @keyframes callWiggleLoop {
+        0%, 42%, 100% { transform: rotate(0) }
+        6% { transform: rotate(-16deg) }
+        12% { transform: rotate(14deg) }
+        18% { transform: rotate(-12deg) }
+        24% { transform: rotate(9deg) }
+        30% { transform: rotate(-5deg) }
+        36% { transform: rotate(2deg) }
+    }
+
+    @keyframes callRingLoop {
+        0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, .8) }
+        50%, 100% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0) }
+    }
+}
+
+/* ===== Mobile header: more room for the logo ===== */
+@media (max-width: 820px) {
+    header .w { gap: 8px; padding: 0 12px }
+    header .logo { flex: 1 1 auto; min-width: 0 }
+    header .logo img {
+        width: auto;
+        height: auto;
+        min-width: 0;
+        max-width: 100%;
+        max-height: 70px;
+        object-fit: contain;
+    }
+    .hd-actions { flex-shrink: 0; gap: 4px }
+    .hd-actions .m-call,
+    #bg { flex-shrink: 0; width: 44px; height: 44px }
+}
