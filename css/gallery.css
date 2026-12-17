@@ -1173,3 +1173,21 @@ form textarea:focus {
         height: 70px;
     }
 }
+
+/* Lightbox controls and caption */
+.mo.lb { background: rgba(0, 0, 0, .88); padding: 56px 72px }
+.mo.lb.on { transition: opacity .3s }
+.lb figure { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100% }
+.lb img { max-height: calc(100vh - 160px); max-width: 100% }
+.lb figcaption { color: #fff; font-weight: 600; text-align: center }
+.lb .x { width: 46px; height: 46px; top: 6px; z-index: 2 }
+.lb .ar { transform: translateY(-50%) }
+.lb .ar:hover { color: #1F2937 }
+.lb [hidden] { display: none }
+.lb button:focus-visible, .gi:focus-visible { outline: 3px solid var(--a); outline-offset: 2px }
+@media (max-width: 600px) {
+    .mo.lb { padding: 56px 10px 80px }
+    .lb .ar { top: auto; bottom: 16px; transform: none }
+    .lb .ar.p { left: calc(50% - 62px) }
+    .lb .ar.n { right: calc(50% - 62px) }
+}

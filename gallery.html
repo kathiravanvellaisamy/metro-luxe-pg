@@ -84,7 +84,12 @@
                 </div>
             </div>
         </section>
-        <div class="mo lb"><button class="x" aria-label="Close">&times;</button><img alt=""></div>
+        <div class="mo lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+            <button type="button" class="x" aria-label="Close">&times;</button>
+            <button type="button" class="ar p" aria-label="Previous photo">&#8249;</button>
+            <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+            <button type="button" class="ar n" aria-label="Next photo">&#8250;</button>
+        </div>
     </main>
     <footer>
         <div class="w">
@@ -145,7 +150,7 @@
         $$('[data-enq]').forEach(b => b.onclick = e => { e.preventDefault(); $('nav').classList.remove('open'); $('#bg').classList.remove('open'); $('#bg').setAttribute('aria-expanded', 'false'); mo.classList.add('on') });
         const close = () => mo.classList.remove('on');
         $('.x', mo).onclick = close; mo.onclick = e => { if (e.target === mo) close() };
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); $('.lb')?.classList.remove('on') } });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { close() } });
         $$('form').forEach(f => f.onsubmit = e => { e.preventDefault(); $('.ok', f).style.display = 'block'; f.reset() });
         const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }), { threshold: .12 });
         $$('.rv').forEach(e => io.observe(e));
@@ -157,8 +162,52 @@
             $$('.tabs button').forEach(x => x.classList.remove('on')); b.classList.add('on');
             $$('.gi').forEach(g => g.style.display = (b.dataset.f === 'all' || g.dataset.c === b.dataset.f) ? '' : 'none')
         });
-        const lb = $('.lb'); $$('.gi').forEach(g => g.onclick = () => { $('img', lb).src = $('img', g).src; lb.classList.add('on') });
-        if (lb) lb.onclick = e => { if (e.target !== $('img', lb)) lb.classList.remove('on') };
+        /* Lightbox: cycles only through the items the current filter shows */
+        (function () {
+            const lb = $('.lb'); if (!lb) return;
+            const img = $('img', lb), cap = $('figcaption', lb), closeBtn = $('.x', lb), prev = $('.ar.p', lb), next = $('.ar.n', lb);
+            let items = [], i = 0, opener = null;
+            const show = n => {
+                i = (n + items.length) % items.length;
+                const g = items[i], src = $('img', g);
+                const text = (g.dataset.caption || $('span', g)?.textContent || src.alt).trim();
+                img.src = src.src; img.alt = text; cap.textContent = text;
+            };
+            const open = g => {
+                items = $$('.gi').filter(x => x.style.display !== 'none');
+                opener = g;
+                prev.hidden = next.hidden = items.length < 2;
+                show(items.indexOf(g));
+                lb.classList.add('on');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            };
+            const shut = () => {
+                lb.classList.remove('on');
+                document.body.style.overflow = '';
+                opener?.focus({ preventScroll: true });
+            };
+            $$('.gi').forEach(g => {
+                g.tabIndex = 0; g.setAttribute('role', 'button');
+                g.onclick = () => open(g);
+                g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(g) } };
+            });
+            closeBtn.onclick = shut;
+            prev.onclick = () => show(i - 1);
+            next.onclick = () => show(i + 1);
+            lb.onclick = e => { if (e.target === lb || e.target.tagName === 'FIGURE') shut() };
+            document.addEventListener('keydown', e => {
+                if (!lb.classList.contains('on')) return;
+                if (e.key === 'Escape') shut();
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1) }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1) }
+                else if (e.key === 'Tab') { /* keep focus inside the viewer */
+                    e.preventDefault();
+                    const f = [closeBtn, prev, next].filter(x => !x.hidden);
+                    f[(f.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+                }
+            });
+        })();
         /* WhatsApp button: hide while the gallery title block or footer is visible */
         (function () {
             const wa = document.querySelector('a.wa'); if (!wa) return;
