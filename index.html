@@ -71,9 +71,8 @@
                     <p>Premium rooms, hygienic surroundings and a peaceful stay in Kazhakkoottam.</p>
                     <p class="sub2">Start your day in a clean, comfortable room and reach your desk in minutes, with
                         Technopark Phase 1 &amp; 3 an easy walk away.</p>
-                    <div class="c"><a href="#" class="btn" data-enq>Book a Visit</a><a
-                            href="#rooms"
-                            class="btn y" target="_blank" rel="noopener">View Rooms</a></div>
+                    <div class="c"><a href="#" class="btn" data-enq>Book a Visit</a><a href="#rooms" class="btn y"
+                            target="_blank" rel="noopener">View Rooms</a></div>
                 </div>
                 <div class="stage" role="region" aria-roledescription="carousel" aria-label="Photos of Metro Luxe PG">
                     <div class="bw">
@@ -645,29 +644,29 @@
 
     </script>
     <script>
-document.getElementById("whatsappEnquiry")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
+        document.getElementById("whatsappEnquiry")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
 
-  const name = document.getElementById("customerName").value;
-  const phone = document.getElementById("customerPhone").value;
-  const room = document.getElementById("roomType").value;
-  const date = document.getElementById("moveDate").value || "Not specified";
+                const name = document.getElementById("customerName").value;
+                const phone = document.getElementById("customerPhone").value;
+                const room = document.getElementById("roomType").value;
+                const date = document.getElementById("moveDate").value || "Not specified";
 
-  const message =
-    "Hi Metro Luxe PG!\n\n" +
-    "New Room Enquiry\n\n" +
-    "Name: " + name + "\n" +
-    "Phone: " + phone + "\n" +
-    "Room Type: " + room + "\n" +
-    "Move-in Date: " + date;
+                const message =
+                    "Hi Metro Luxe PG!\n\n" +
+                    "New Room Enquiry\n\n" +
+                    "Name: " + name + "\n" +
+                    "Phone: " + phone + "\n" +
+                    "Room Type: " + room + "\n" +
+                    "Move-in Date: " + date;
 
-  const url = "https://wa.me/918904979742?text=" +
-    encodeURIComponent(message);
+                const url = "https://wa.me/918904979742?text=" +
+                    encodeURIComponent(message);
 
-  window.open(url, "_blank");
-});
-</script>
+                window.open(url, "_blank");
+            });
+    </script>
 </body>
 
 </html>
