@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metroluxepg.in/sitemap.xml
